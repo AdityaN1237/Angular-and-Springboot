@@ -1,0 +1,61 @@
+<div class="container mx-auto p-6 max-w-3xl">
+
+  <h2 class="text-3xl font-bold mb-6 text-gray-800">Profile Settings</h2>
+
+  <!-- Avatar Section -->
+  <div class="flex flex-col items-center mb-8">
+    <div class="relative">
+      <img [src]="profileData.avatar || 'assets/profile.png'" alt="Avatar"
+           class="w-32 h-32 rounded-full border-4 border-indigo-600 shadow-lg object-cover">
+      <label class="absolute bottom-0 right-0 bg-indigo-600 text-white p-2 rounded-full cursor-pointer hover:bg-indigo-700 transition"
+             title="Change Avatar">
+        <input type="file" (change)="onAvatarChange($event)" class="hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M5 13l4 4L19 7" />
+        </svg>
+      </label>
+    </div>
+    <p class="mt-2 text-gray-600">Click the icon to change your profile picture</p>
+  </div>
+
+  <!-- Personal Info Section -->
+  <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+    <h3 class="text-xl font-semibold mb-4 text-gray-700">Personal Information</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <input [(ngModel)]="profileData.firstName" placeholder="First Name"
+             class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+      <input [(ngModel)]="profileData.lastName" placeholder="Last Name"
+             class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+      <input [(ngModel)]="profileData.email" placeholder="Email" type="email"
+             class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+      <input [(ngModel)]="profileData.mobile" placeholder="Mobile"
+             class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+      <input [(ngModel)]="profileData.role" placeholder="Role" disabled
+             class="w-full border border-gray-300 p-3 rounded-lg bg-gray-100 cursor-not-allowed">
+    </div>
+    <button (click)="saveProfile()"
+            class="mt-6 bg-indigo-600 text-white px-6 py-3 rounded-xl hover:bg-indigo-700 transition w-full">
+      Save Profile
+    </button>
+  </div>
+
+  <!-- Change Password Section -->
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <h3 class="text-xl font-semibold mb-4 text-gray-700">Change Password</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <input [(ngModel)]="passwordData.currentPassword" type="password" placeholder="Current Password"
+             class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500">
+      <input [(ngModel)]="passwordData.newPassword" type="password" placeholder="New Password"
+             class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500">
+      <input [(ngModel)]="passwordData.confirmPassword" type="password" placeholder="Confirm Password"
+             class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500">
+    </div>
+    <button (click)="changePassword()"
+            class="mt-6 bg-green-600 text-white px-6 py-3 rounded-xl hover:bg-green-700 transition w-full">
+      Change Password
+    </button>
+  </div>
+
+</div>

@@ -1,0 +1,264 @@
+/* Remove body scroll */
+body,
+html {
+  overflow: hidden;
+  /* Prevent scrolling */
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: #f0f0f0;
+  /* Background color for the page */
+}
+
+/* Calendar container */
+.calendar-container {
+  display: flex;
+  height: 100vh;
+  padding: 1rem;
+  gap: 1rem;
+  justify-content: space-between;
+  overflow: hidden;
+  /* Prevent overflow */
+  background: #ffffff;
+}
+
+/* Schedule Form */
+.schedule-form {
+  width: 40%;
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  /* Reduced gap between form elements */
+  overflow: hidden;
+  /* Prevent overflow */
+}
+
+/* Input Fields and Selects Styling */
+.input-field {
+  width: 100%;
+  min-height: 35px;
+  /* Smaller height to reduce size */
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: #f9f9f9;
+}
+
+.input-field:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 4px rgba(79, 70, 229, 0.4);
+}
+
+/* Textarea Styling */
+textarea {
+  resize: vertical;
+  padding: 0.5rem;
+  min-height: 60px;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+}
+
+/* Dropdown Styles */
+select {
+  width: 100%;
+  min-height: 35px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Button Styling */
+.btn-add {
+  background-color: #4f46e5;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  border: none;
+  transition: background-color 0.3s, transform 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.btn-add:hover {
+  background-color: #4338ca;
+  transform: translateY(-2px);
+}
+
+.btn-add:active {
+  transform: translateY(0);
+}
+
+/* Calendar container (Right 50%) */
+.calendar-wrapper {
+  width: 55%;
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  /* Prevent overflow */
+}
+
+.calendar-full {
+  height: 100% !important;
+}
+
+/* Popup container styles */
+.popup-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+  overflow: hidden;
+  /* Prevent scrolling */
+}
+
+/* Popup content styling */
+.popup {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  width: 400px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  /* Reduced gap between fields */
+  transform: scale(0.95);
+  transition: transform 0.3s ease-in-out;
+  overflow: hidden;
+  /* Prevent scrolling inside the popup */
+}
+
+/* Close icon for popup */
+.close-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Input fields inside the popup */
+.popup .input-field {
+  width: 100%;
+  padding: 0.5rem;
+  /* Consistent small padding */
+  margin-bottom: 0.25rem;
+  /* Reduced margin between fields */
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  font-size: 14px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Dropdown inside the popup */
+.popup select {
+  width: 100%;
+  padding: 0.5rem;
+  /* Reduced padding for select fields */
+  margin-bottom: 0.25rem;
+  /* Reduced margin between fields */
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  font-size: 14px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Button group styling */
+.popup .button-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Button Styling */
+.popup button {
+  padding: 0.75rem 1rem;
+  background-color: #4f46e5;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  width: 48%;
+  /* Ensure both buttons are same size */
+  transition: background-color 0.3s, transform 0.3s ease;
+}
+
+/* Update Button hover effect */
+.popup button:hover {
+  background-color: #4338ca;
+  transform: translateY(-2px);
+}
+
+/* Delete Button hover effect */
+.popup button:active {
+  transform: translateY(0);
+}
+
+/* Button color for delete */
+.btn-remove {
+  background-color: #f44336 !important;  /* Red color with !important */
+  color: white !important;  /* Ensure text is white */
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  border: none;
+  transition: background-color 0.3s, transform 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.btn-remove:hover {
+  background-color: #d32f2f !important;  /* Darker red when hovered */
+  transform: translateY(0px);
+}
+
+.btn-remove:active {
+  transform: translateY(0);
+}
+
+
+/* Input fields inside the popup */
+.popup .input-field {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 0.25rem;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  font-size: 14px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Focus effect for input fields inside the popup */
+.popup .input-field:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 4px rgba(79, 70, 229, 0.4);
+}

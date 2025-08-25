@@ -1,0 +1,120 @@
+<div class="container mx-auto p-6 flex flex-col lg:flex-row gap-6 h-screen">
+
+  <!-- Left Column: Add/Edit Note -->
+  <div
+    class="lg:w-3/5 bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition flex flex-col max-h-screen overflow-auto">
+    <h2 class="text-2xl font-bold text-indigo-600 mb-4">
+      {{ editingNoteId ? '✏ Edit Note' : '➕ Add Note' }}
+    </h2>
+
+    <div class="flex flex-col gap-3">
+      <input [(ngModel)]="newNote.title" placeholder="Title"
+        class="w-full border border-gray-300 p-3 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-indigo-400 transition">
+
+      <input [(ngModel)]="newNote.tags" placeholder="Tags (comma-separated)"
+        class="w-full border border-gray-300 p-3 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-indigo-400 transition">
+
+      <select [(ngModel)]="newNote.priority"
+        class="w-full border border-gray-300 p-3 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-indigo-400 transition">
+        <option value="Low">Low Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="High">High Priority</option>
+      </select>
+
+      <quill-editor [(ngModel)]="newNote.description"
+        [modules]="{ toolbar: [['bold','italic','underline'],['link'],['clean']] }"
+        class="rounded-md border border-gray-300 bg-white text-sm h-40"></quill-editor>
+    </div>
+
+    <!-- Buttons Row -->
+    <div class="flex gap-3 mt-5">
+      <!-- Add / Save -->
+      <button *ngIf="!editingNoteId" (click)="createNote()"
+        class="bg-indigo-500 text-white px-5 py-2 rounded-md hover:bg-indigo-600 transition shadow-sm text-sm">
+        ➕ Add
+      </button>
+
+      <button *ngIf="editingNoteId" (click)="saveUpdate()"
+        class="bg-blue-500 text-white px-5 py-2 rounded-md hover:bg-blue-600 transition shadow-sm text-sm">
+        💾 Save
+      </button>
+
+      <!-- Cancel -->
+      <button *ngIf="editingNoteId" (click)="resetForm()"
+        class="bg-gray-300 text-gray-700 px-5 py-2 rounded-md hover:bg-gray-400 transition shadow-sm text-sm">
+        ✖ Cancel
+      </button>
+
+      <!-- Delete All next to Add -->
+      <button (click)="deleteAllNotes()"
+        class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition shadow-sm text-sm">
+        🗑 Delete All
+      </button>
+    </div>
+  </div>
+
+  <!-- Right Column: Notes History -->
+  <div class="lg:w-2/5 flex flex-col bg-gray-50 p-3.5 rounded-xl shadow-lg transition">
+    <div class="flex justify-between items-center mb-2">
+      <h3 class="text-xl font-bold text-indigo-600">📓 Notes History</h3>
+      <span class="text-gray-500 text-sm">Total: {{ notes.length }}</span>
+    </div>
+
+    <!-- No Data Message -->
+    <div *ngIf="notes.length === 0" class="text-gray-500 text-center py-8">
+      No history generated yet.
+    </div>
+
+    <!-- Notes Cards -->
+    <div class="flex flex-col gap-2 max-h-full overflow-auto mb-3" *ngIf="notes.length > 0">
+      <div *ngFor="let note of paginatedNotes"
+        class="bg-white p-3 rounded-lg shadow-sm flex flex-col transition hover:shadow-md border-l-4" [ngClass]="{
+          'border-green-400': note.priority==='Low',
+          'border-yellow-400': note.priority==='Medium',
+          'border-red-400': note.priority==='High'
+        }">
+
+        <div class="flex justify-between items-center">
+          <h3 class="font-semibold text-gray-800 text-sm truncate">{{ note.title }}</h3>
+          <span [ngClass]="{
+              'text-green-500': note.priority==='Low',
+              'text-yellow-500': note.priority==='Medium',
+              'text-red-500': note.priority==='High'
+            }" class="font-medium text-xs">{{ note.priority }}</span>
+        </div>
+
+        <div class="ql-editor text-gray-600 text-xs line-clamp-3 mt-1 mb-1" [innerHTML]="note.description"></div>
+
+        <div class="flex flex-wrap gap-1 mb-1">
+          <span *ngFor="let t of note.tags.split(',')"
+            class="bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full text-xs">
+            {{ t }}
+          </span>
+        </div>
+
+        <div class="flex justify-between items-center text-gray-400 text-xs mt-auto">
+          <span>{{ note.createdAt | date:'shortDate' }}</span>
+          <div class="flex gap-1">
+            <button (click)="startEdit(note)"
+              class="bg-blue-500 text-white px-2 py-1 rounded-md hover:bg-blue-600 transition shadow-sm text-xs">
+              ✏
+            </button>
+            <button (click)="deleteNote(note.id)"
+              class="bg-red-500 text-white px-2 py-1 rounded-md hover:bg-red-600 transition shadow-sm text-xs">
+              🗑
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination: Only show if total notes > pageSize -->
+    <div *ngIf="notes.length > pageSize" class="flex justify-center items-center gap-2 mt-1">
+      <button (click)="goToPage(currentPage-1)" [disabled]="currentPage===1"
+        class="px-3 py-1 rounded-md bg-gray-200 hover:bg-gray-300 disabled:opacity-50">Prev</button>
+      <span class="px-2 text-sm">{{ currentPage }} / {{ totalPages }}</span>
+      <button (click)="goToPage(currentPage+1)" [disabled]="currentPage===totalPages"
+        class="px-3 py-1 rounded-md bg-gray-200 hover:bg-gray-300 disabled:opacity-50">Next</button>
+    </div>
+  </div>
+</div>

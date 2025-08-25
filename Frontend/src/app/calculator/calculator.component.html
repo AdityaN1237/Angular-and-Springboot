@@ -1,0 +1,95 @@
+<div class="container mx-auto p-2 max-w-5xl h-[75vh] flex gap-4">
+
+
+  <!-- 🔹 Left: Calculators -->
+  <div class="flex-1 bg-white rounded-lg shadow p-4 flex flex-col">
+
+    <!-- Calculator Selector -->
+    <div class="flex justify-center gap-2 mb-4">
+      <button (click)="calculatorMode='simple'"
+        [class]="calculatorMode==='simple' ? 'bg-indigo-600 text-white' : 'bg-gray-200 text-gray-700' + ' px-3 py-1 rounded shadow hover:shadow-md transition duration-300 text-sm'">
+        Simple
+      </button>
+      <button (click)="calculatorMode='scientific'"
+        [class]="calculatorMode==='scientific' ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-700' + ' px-3 py-1 rounded shadow hover:shadow-md transition duration-300 text-sm'">
+        Scientific
+      </button>
+    </div>
+
+    <!-- Simple Calculator -->
+    <div *ngIf="calculatorMode==='simple'" class="flex flex-col flex-1">
+      <h2 class="text-lg font-bold mb-2 text-gray-700">Simple Calculator</h2>
+      <div class="flex gap-2 mb-2">
+        <input [(ngModel)]="expression" placeholder="Enter expression"
+          class="flex-1 p-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+        <button (click)="calculate()"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded transition duration-300 text-sm">=</button>
+      </div>
+    </div>
+
+    <!-- Scientific Calculator -->
+    <div *ngIf="calculatorMode==='scientific'" class="flex flex-col flex-1">
+      <h2 class="text-lg font-bold mb-2 text-gray-700">Scientific Calculator</h2>
+      <input [(ngModel)]="scientificExpression" placeholder="e.g. sin(30)+log10(100)"
+        class="w-full p-2 mb-2 rounded border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 text-sm font-mono" />
+
+      <div class="grid grid-cols-7 gap-1 scientific-buttons-grid">
+        <!-- Numbers -->
+        <button *ngFor="let num of ['7','8','9','4','5','6','1','2','3','0','.']" (click)="appendScientific(num)"
+          class="sci-btn">{{num}}</button>
+
+        <!-- Operators -->
+        <button *ngFor="let op of ['+','-','*','/','^','(',')']" (click)="appendScientific(op)"
+          class="sci-btn sci-btn-operator">{{op}}</button>
+
+        <!-- Functions -->
+        <button *ngFor="let fn of ['sin(','cos(','tan(','asin(','acos(','atan(','log10(','ln(','fact(']"
+          (click)="appendScientific(fn)" class="sci-btn sci-btn-function">{{fn}}</button>
+
+        <!-- Clear & Evaluate -->
+        <button class="sci-btn sci-btn-clear col-span-3" (click)="clearScientific()">C</button>
+        <button class="sci-btn sci-btn-equal col-span-4" (click)="calculateScientific()">=</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 🔹 Right: History -->
+  <div class="w-72 bg-gray-50 rounded-lg shadow p-4 flex flex-col">
+    <h2 class="text-lg font-bold mb-2 text-gray-700">History</h2>
+
+    <div *ngIf="combinedHistory.length === 0"
+      class="flex-1 flex items-center justify-center text-gray-400 font-semibold text-sm">
+      No history yet
+    </div>
+
+    <div *ngIf="combinedHistory.length > 0" class="flex-1 flex flex-col justify-between">
+      <!-- History Items -->
+      <div class="space-y-2">
+        <div *ngFor="let h of paginatedHistory()"
+          class="bg-white p-2 rounded shadow hover:shadow-md transition flex justify-between items-center text-sm">
+          <div>
+            <p class="font-semibold">{{h.expression}}</p>
+            <p class="text-gray-500 text-xs">= {{h.result}} | {{h.timestamp | date:'short'}}</p>
+          </div>
+          <button class="bg-red-500 hover:bg-red-600 text-white px-2 py-0.5 rounded text-xs"
+            (click)="delete(h.id)">Delete</button>
+        </div>
+      </div>
+
+      <!-- Pagination & Clear -->
+      <div class="mt-2 flex flex-col gap-1">
+        <div *ngIf="combinedHistory.length > itemsPerPage" class="flex justify-between items-center text-sm">
+          <button (click)="prevPage()" [disabled]="currentPage===1"
+            class="px-3 py-0.5 rounded bg-gray-200 hover:bg-gray-300 disabled:opacity-50 transition text-xs">Prev</button>
+          <span class="text-gray-600 text-xs">Page {{currentPage}} of {{totalPages()}}</span>
+          <button (click)="nextPage()" [disabled]="currentPage===totalPages()"
+            class="px-3 py-0.5 rounded bg-gray-200 hover:bg-gray-300 disabled:opacity-50 transition text-xs">Next</button>
+        </div>
+        <button class="bg-yellow-400 hover:bg-yellow-500 px-3 py-1 rounded transition duration-300 text-sm"
+          (click)="clearAll()">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+</div>

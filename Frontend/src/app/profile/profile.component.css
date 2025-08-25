@@ -1,0 +1,19 @@
+.container {
+  max-width: 800px;
+}
+
+input {
+  margin-bottom: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+input:focus {
+  outline: none;
+}
+
+img {
+  object-fit: cover;
+}

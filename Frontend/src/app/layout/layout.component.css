@@ -1,0 +1,11 @@
+/* Ensure sidebar takes full height */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.dropdown-menu {
+  min-width: 150px;
+  right: 0;
+}

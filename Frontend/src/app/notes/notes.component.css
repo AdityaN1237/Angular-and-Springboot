@@ -1,0 +1,79 @@
+.container {
+  max-width: 1200px;
+  height: 87vh; /* full viewport height */
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.5rem;
+  box-sizing: border-box; /* ensure padding doesn't exceed viewport */
+}
+
+.left-column, .right-column {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* outer container no scroll */
+}
+
+.left-column {
+  flex: 3;
+  background-color: white;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  height: 100%; 
+  overflow-y: auto; /* internal scroll if content overflows */
+}
+
+.right-column {
+  flex: 2;
+  background-color: #f9fafb;
+  padding: 0.5rem; /* reduced padding */
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  height: 100%;
+  overflow-y: auto; /* internal scroll if content overflows */
+}
+
+quill-editor {
+  height: 100px; /* editor height */
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.note-card {
+  padding: 0.25rem 0.5rem; /* smaller padding */
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.85rem; /* slightly smaller font */
+}
+
+.note-card h3 {
+  font-size: 0.8rem; /* smaller title */
+}
+
+.note-card .tags span {
+  font-size: 0.65rem; /* smaller tags */
+  padding: 0.1rem 0.25rem;
+}
+
+.note-card .buttons button {
+  font-size: 0.6rem;
+  padding: 0.2rem 0.3rem;
+}
+
+button {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.pagination {
+  font-size: 0.7rem;
+  margin-top: 0.2rem;
+}

@@ -1,0 +1,96 @@
+/* Scrollbar styling for history */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Scientific calculator buttons */
+.scientific-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  /* 7 columns */
+  grid-auto-rows: minmax(40px, 1fr);
+  /* stretch rows to fill available space */
+  gap: 4px;
+  flex: 1;
+  /* take all available space */
+}
+
+
+.sci-btn {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  /* can use rem for scaling */
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+
+.sci-btn:hover {
+  background: #e0e0e0;
+}
+
+.sci-btn-operator {
+  background: #4f46e5;
+  color: white;
+}
+
+.sci-btn-operator:hover {
+  background: #4338ca;
+}
+
+.sci-btn-function {
+  background: #10b981;
+  color: white;
+}
+
+.sci-btn-function:hover {
+  background: #059669;
+}
+
+.sci-btn-clear {
+  background: #ef4444;
+  color: white;
+}
+
+.sci-btn-clear:hover {
+  background: #dc2626;
+}
+
+.sci-btn-equal {
+  background: #3b82f6;
+  color: white;
+}
+
+.sci-btn-equal:hover {
+  background: #2563eb;
+}

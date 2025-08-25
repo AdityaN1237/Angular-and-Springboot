@@ -1,0 +1,85 @@
+<div class="relative flex items-center justify-end min-h-screen bg-gradient-to-r from-purple-500 via-pink-500 to-indigo-600 text-white">
+  <!-- Background Image (Mirrored Right to Left) -->
+  <img src="assets/image2.jpg" alt="Hero Image" class="absolute inset-0 w-full h-full object-cover opacity-50 transform scale-x-[-1]" />
+
+  <!-- Overlay for better contrast -->
+  <div class="absolute inset-0 bg-black opacity-40"></div>
+
+  <!-- Form Card (Right-Aligned) with Right Margin -->
+  <div class="relative z-10 bg-white p-6 rounded-xl shadow-lg w-full max-w-sm mr-20">
+    <h2 class="text-2xl font-semibold text-center text-indigo-600 mb-4">Create Account</h2>
+
+    <form #signupForm="ngForm" (ngSubmit)="signup(signupForm)" class="space-y-4">
+
+      <!-- First + Last Name -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="flex-1">
+          <label class="block text-gray-700 text-sm mb-1">First Name</label>
+          <input type="text" [(ngModel)]="signupData.firstName" name="firstName"
+            required pattern="^[A-Za-z]+$"
+            (keypress)="allowOnlyAlphabets($event)"
+            class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-purple-500"/>
+        </div>
+
+        <div class="flex-1">
+          <label class="block text-gray-700 text-sm mb-1">Last Name</label>
+          <input type="text" [(ngModel)]="signupData.lastName" name="lastName"
+            required pattern="^[A-Za-z]+$"
+            (keypress)="allowOnlyAlphabets($event)"
+            class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-purple-500"/>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="block text-gray-700 text-sm mb-1">Email</label>
+        <input type="email" [(ngModel)]="signupData.email" name="email"
+          required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-purple-500"/>
+      </div>
+
+      <!-- Mobile -->
+      <div>
+        <label class="block text-gray-700 text-sm mb-1">Mobile</label>
+        <input type="text" [(ngModel)]="signupData.mobile" name="mobile"
+          required pattern="^[0-9]{10}$"
+          maxlength="10" (keypress)="allowOnlyNumbers($event)"
+          class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-purple-500"/>
+      </div>
+
+      <!-- Password + Confirm -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="flex-1">
+          <label class="block text-gray-700 text-sm mb-1">Password</label>
+          <input type="password" [(ngModel)]="signupData.password" name="password"
+            required
+            pattern="^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])(?!.*\\s).{6,}$"
+            (input)="removeSpaces($event)"
+            class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-purple-500"/>
+        </div>
+
+        <div class="flex-1">
+          <label class="block text-gray-700 text-sm mb-1">Confirm Password</label>
+          <input type="password" [(ngModel)]="signupData.confirmPassword" name="confirmPassword"
+            required (input)="removeSpaces($event)"
+            class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-purple-500"/>
+        </div>
+      </div>
+
+      <!-- Display messages -->
+      <div *ngIf="errorMessage" class="text-red-500 text-sm">{{ errorMessage }}</div>
+      <div *ngIf="successMessage" class="text-green-500 text-sm">{{ successMessage }}</div>
+
+      <!-- Signup Button -->
+      <button type="submit"
+        [disabled]="signupForm.invalid || signupData.password !== signupData.confirmPassword || loading"
+        class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold px-4 py-3 rounded-lg shadow-md transition disabled:opacity-50">
+        {{ loading ? 'Signing Up...' : 'Sign Up' }}
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-gray-600 text-sm">
+      Already have an account?
+      <a routerLink="/login" class="text-purple-600 font-semibold hover:underline"> Login</a>
+    </p>
+  </div>
+</div>

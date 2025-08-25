@@ -1,0 +1,118 @@
+<div class="calendar-container">
+  <!-- Schedule Form (Left 50%) -->
+  <div class="schedule-form">
+    <h2 class="text-2xl font-bold mb-2">Schedule an Event</h2>
+
+    <!-- Event Title -->
+    <label for="title">Title</label>
+    <input [(ngModel)]="newTodo.title" id="title" placeholder="Event Title" class="input-field">
+
+    <!-- Event Type -->
+    <label for="eventType">Event Type</label>
+    <select [(ngModel)]="newTodo.eventType" (change)="onEventTypeChange()" id="eventType" class="input-field">
+      <option value="Virtual Meet">Virtual Meet</option>
+      <option value="Online Meet">Online Meet</option>
+      <option value="Webinar">Webinar</option>
+    </select>
+
+    <!-- Description -->
+    <label for="description">Description</label>
+    <textarea [(ngModel)]="newTodo.description" id="description" placeholder="Event Description" class="input-field"
+      rows="3"></textarea>
+
+    <!-- Location or Link -->
+    <div *ngIf="newTodo.eventType !== 'Online Meet'">
+      <label for="location">Location</label>
+      <input [(ngModel)]="newTodo.location" id="location" placeholder="Location (for Virtual Meet or Webinar)"
+        class="input-field">
+    </div>
+
+    <div *ngIf="newTodo.eventType === 'Online Meet'">
+      <label for="meetingLink">Meeting Link</label>
+      <input [(ngModel)]="newTodo.meetingLink" id="meetingLink" placeholder="Meeting Link (for Online Meet)"
+        class="input-field">
+      <label for="person">Person to Meet With</label>
+      <input [(ngModel)]="newTodo.person" id="person" placeholder="Person to Meet with" class="input-field">
+    </div>
+
+    <!-- Date and Time -->
+    <label for="dueDate">Date & Time</label>
+    <input [(ngModel)]="newTodo.dueDate" type="datetime-local" id="dueDate" class="input-field">
+
+    <!-- Priority -->
+    <label for="priority">Priority</label>
+    <select [(ngModel)]="newTodo.priority" id="priority" class="input-field">
+      <option value="High">High</option>
+      <option value="Medium">Medium</option>
+      <option value="Low">Low</option>
+    </select>
+
+    <!-- Add Event Button -->
+    <button (click)="addSchedule()" class="btn-add">Add Event</button>
+  </div>
+
+  <!-- Calendar (Right 50%) -->
+  <div class="calendar-wrapper">
+    <full-calendar [options]="calendarOptions" class="calendar-full"></full-calendar>
+  </div>
+
+  <!-- Popup for Event Update/Delete -->
+  <div *ngIf="showPopup" class="popup-container">
+    <div class="popup">
+      <!-- Close Icon (Popup close button) -->
+      <span class="close-icon" (click)="closePopup()">x</span>
+
+      <h3>Edit Event</h3>
+
+      <!-- Title -->
+      <label for="updateTitle">Title</label>
+      <input [(ngModel)]="selectedEvent.title" id="updateTitle" class="input-field">
+
+      <!-- Event Type -->
+      <label for="updateEventType">Event Type</label>
+      <select [(ngModel)]="selectedEvent.eventType" id="updateEventType" class="input-field">
+        <option value="Virtual Meet">Virtual Meet</option>
+        <option value="Online Meet">Online Meet</option>
+        <option value="Webinar">Webinar</option>
+      </select>
+
+      <!-- Description -->
+      <label for="updateDescription">Description</label>
+      <textarea [(ngModel)]="selectedEvent.description" id="updateDescription" class="input-field" rows="3"></textarea>
+
+      <!-- Location or Meeting Link -->
+      <div *ngIf="selectedEvent.eventType !== 'Online Meet'">
+        <label for="updateLocation">Location</label>
+        <input [(ngModel)]="selectedEvent.location" id="updateLocation" class="input-field">
+      </div>
+
+      <div *ngIf="selectedEvent.eventType === 'Online Meet'">
+        <label for="updateMeetingLink">Meeting Link</label>
+        <input [(ngModel)]="selectedEvent.meetingLink" id="updateMeetingLink" class="input-field">
+        <label for="updatePerson">Person to Meet With</label>
+        <input [(ngModel)]="selectedEvent.person" id="updatePerson" class="input-field">
+      </div>
+
+      <!-- Date & Time -->
+      <label for="updateDueDate">Date & Time</label>
+      <input [(ngModel)]="selectedEvent.dueDate" type="datetime-local" id="updateDueDate" class="input-field">
+
+      <!-- Priority -->
+      <label for="updatePriority">Priority</label>
+      <select [(ngModel)]="selectedEvent.priority" id="updatePriority" class="input-field">
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+
+      <!-- Button Group (Update and Delete buttons) -->
+      <div class="button-group">
+        <button (click)="updateEvent()" class="btn-add">Update Event</button>
+        <button (click)="deleteEvent()" class="btn-remove">Delete Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete All Events Button -->
+  <button (click)="deleteAllEvents()" class="btn-add">Delete All Events</button>
+</div>

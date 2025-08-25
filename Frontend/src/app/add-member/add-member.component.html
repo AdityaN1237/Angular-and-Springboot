@@ -1,0 +1,119 @@
+<div class="container mx-auto p-4">
+  <!-- Left Column: Form -->
+  <div class="left-column">
+    <h2 class="text-2xl font-bold text-indigo-600 mb-4">
+      ➕ Add New Member
+    </h2>
+
+    <form class="flex flex-col gap-3" (ngSubmit)="addMember()" #memberForm="ngForm">
+
+      <div class="flex gap-3">
+        <input [(ngModel)]="newMember.firstName" name="firstName" placeholder="First Name" 
+          #firstName="ngModel" 
+          required pattern="^[A-Za-z]+$"
+          class="flex-1 border border-gray-300 p-3 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow" />
+        <div *ngIf="firstName.invalid && firstName.touched" class="text-red-500 text-xs">First Name must be alphabetic and contain no spaces.</div>
+
+        <input [(ngModel)]="newMember.lastName" name="lastName" placeholder="Last Name" 
+          #lastName="ngModel" 
+          required pattern="^[A-Za-z]+$"
+          class="flex-1 border border-gray-300 p-3 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow" />
+        <div *ngIf="lastName.invalid && lastName.touched" class="text-red-500 text-xs">Last Name must be alphabetic and contain no spaces.</div>
+      </div>
+
+      <input [(ngModel)]="newMember.email" name="email" placeholder="Email" type="email"
+        #email="ngModel" 
+        required email
+        class="w-full border border-gray-300 p-3 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow" />
+      <div *ngIf="email.invalid && email.touched" class="text-red-500 text-xs">Please enter a valid email address.</div>
+
+      <input [(ngModel)]="newMember.mobileNo" name="mobileNo" placeholder="Mobile Number" 
+        #mobileNo="ngModel" 
+        required pattern="^\d{10}$"
+        class="w-full border border-gray-300 p-3 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow" />
+      <div *ngIf="mobileNo.invalid && mobileNo.touched" class="text-red-500 text-xs">Mobile number must be exactly 10 digits.</div>
+
+      <div class="flex gap-3">
+        <input [(ngModel)]="newMember.password" name="password" placeholder="Password" type="password"
+          #password="ngModel"
+          required 
+          pattern="^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+          class="flex-1 border border-gray-300 p-3 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow" />
+        <div *ngIf="password.invalid && password.touched" class="text-red-500 text-xs">
+          Password must have at least 1 capital letter, 1 special character, and 1 number.
+        </div>
+
+        <input [(ngModel)]="newMember.confirmPassword" name="confirmPassword" placeholder="Confirm Password" type="password"
+          #confirmPassword="ngModel"
+          required 
+          [pattern]="newMember.password"
+          class="flex-1 border border-gray-300 p-3 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow" />
+        <div *ngIf="confirmPassword.invalid && confirmPassword.touched" class="text-red-500 text-xs">
+          Passwords must match.
+        </div>
+      </div>
+
+      <select [(ngModel)]="newMember.role" name="role"
+        class="w-full border border-gray-300 p-3 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 transition-shadow">
+        <option value="" disabled>Select Role</option>
+        <option *ngFor="let r of availableRoles" [value]="r">{{ r }}</option>
+      </select>
+
+      <div class="flex gap-3 mt-4">
+        <button type="submit" [disabled]="memberForm.invalid"
+          class="bg-indigo-500 text-white px-5 py-2 rounded-md hover:bg-indigo-600 transition-all duration-300 transform hover:scale-105 shadow-md text-sm">
+          ➕ Add Member
+        </button>
+        <button type="button" (click)="resetForm()"
+          class="bg-gray-300 text-gray-700 px-5 py-2 rounded-md hover:bg-gray-400 transition-all duration-300 transform hover:scale-105 shadow-md text-sm">
+          ✖ Reset
+        </button>
+      </div>
+
+      <!-- Success / Error Messages -->
+      <div class="message text-center text-green-600 mt-2" *ngIf="successMessage">
+        <p class="animate__animated animate__fadeIn">{{ successMessage }}</p>
+      </div>
+      <div class="message text-center text-red-600 mt-2" *ngIf="errorMessage">
+        <p class="animate__animated animate__fadeIn">{{ errorMessage }}</p>
+      </div>
+    </form>
+  </div>
+
+  <!-- Right Column: User List -->
+  <div class="right-column">
+    <div class="flex justify-between items-center mb-2">
+      <h3 class="text-xl font-bold text-indigo-600">👥 Users Under Your Role</h3>
+      <span class="text-gray-500 text-sm">Total: {{ usersUnderRole.length }}</span>
+    </div>
+
+    <div *ngIf="usersUnderRole.length === 0" class="text-gray-500 text-center py-8">
+      No users found under your role.
+    </div>
+
+    <div class="flex flex-col gap-2" *ngIf="usersUnderRole.length > 0">
+      <div *ngFor="let user of paginatedUsers(); let i = index" class="todo-card animate__animated animate__fadeIn">
+        <p><strong>Sr. No:</strong> {{ (currentPage - 1) * pageSize + i + 1 }}</p>
+        <p><strong>User ID:</strong> {{ user.id }}</p>
+        <p><strong>Name:</strong> {{ user.firstName }} {{ user.lastName }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Role:</strong> {{ user.role }}</p>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div *ngIf="usersUnderRole.length > pageSize" class="flex justify-center items-center gap-2 mt-3">
+      <button (click)="prevPage()" [disabled]="currentPage === 1"
+        class="px-3 py-1 rounded-md bg-gray-200 hover:bg-gray-300 disabled:opacity-50 transition-all duration-300">
+        Prev
+      </button>
+
+      <span class="px-2 text-sm">{{ currentPage }} / {{ totalPages }}</span>
+
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages"
+        class="px-3 py-1 rounded-md bg-gray-200 hover:bg-gray-300 disabled:opacity-50 transition-all duration-300">
+        Next
+      </button>
+    </div>
+  </div>
+</div>
